@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LeadPilot – Case Study | Pentamani Larance Kumar</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --g: #1DB954;
+  --g2: #17a349;
+  --ink: #0D0D0D;
+  --ink2: #2A2A2A;
+  --muted: #888;
+  --border: #E8E8E8;
+  --bg: #F5F5F2;
+  --white: #FFFFFF;
+  --card: #FAFAF8;
+  --red: #E53E3E;
+  --orange: #DD6B20;
+  --blue: #2B6CB0;
+  --purple: #6B46C1;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+.fade-up { animation: fadeUp 0.7s ease forwards; }
+.fade-up-2 { animation: fadeUp 0.7s 0.15s ease forwards; opacity: 0; }
+.fade-up-3 { animation: fadeUp 0.7s 0.3s ease forwards; opacity: 0; }
+.fade-up-4 { animation: fadeUp 0.7s 0.45s ease forwards; opacity: 0; }
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(245,245,242,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 48px;
+  height: 56px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-brand {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800; font-size: 18px; color: var(--ink);
+  display: flex; align-items: center; gap: 8px;
+}
+.nav-brand span { color: var(--g); }
+.nav-links { display: flex; gap: 28px; }
+.nav-links a {
+  font-size: 13px; font-weight: 500; color: var(--muted);
+  text-decoration: none; transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--ink); }
+.nav-cta {
+  background: var(--ink); color: var(--white);
+  padding: 7px 18px; border-radius: 20px;
+  font-size: 12px; font-weight: 600; text-decoration: none;
+  transition: background 0.2s;
+}
+.nav-cta:hover { background: var(--g); }
+
+/* ── HERO ── */
+.hero {
+  padding: 140px 48px 80px;
+  max-width: 1100px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+}
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: 20px; padding: 5px 14px; margin-bottom: 20px;
+  font-size: 11px; font-weight: 600; color: var(--muted);
+  text-transform: uppercase; letter-spacing: 1px;
+}
+.hero-tag::before {
+  content: ''; width: 6px; height: 6px; border-radius: 50%;
+  background: var(--g); animation: pulse 2s infinite;
+}
+h1.hero-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 58px; font-weight: 800;
+  line-height: 1.05; letter-spacing: -2px;
+  color: var(--ink); margin-bottom: 16px;
+}
+h1.hero-title em {
+  font-family: 'Instrument Serif', serif;
+  font-style: italic; color: var(--g);
+}
+.hero-sub {
+  font-size: 15px; color: var(--muted); line-height: 1.75;
+  max-width: 420px; margin-bottom: 32px;
+}
+.hero-meta {
+  display: flex; gap: 24px; margin-bottom: 32px;
+}
+.meta-item { }
+.meta-label { font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); font-weight: 600; }
+.meta-val { font-size: 13px; font-weight: 600; color: var(--ink); margin-top: 2px; }
+
+.hero-right {
+  position: relative;
+}
+.hero-card {
+  background: var(--white); border-radius: 16px;
+  border: 1.5px solid var(--border);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.08);
+  overflow: hidden;
+}
+.hc-bar {
+  background: #1A1A2E; padding: 10px 14px;
+  display: flex; align-items: center; gap: 6px;
+}
+.hc-dot { width: 9px; height: 9px; border-radius: 50%; }
+.hc-inner { padding: 16px; }
+.hc-kpis { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; margin-bottom: 12px; }
+.hc-kpi {
+  background: var(--bg); border-radius: 8px; padding: 10px;
+  text-align: center;
+}
+.hc-kpi-val { font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 800; color: var(--ink); }
+.hc-kpi-lbl { font-size: 9px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.8px; margin-top: 2px; }
+.hc-bar-chart { display: flex; align-items: flex-end; gap: 6px; height: 60px; padding: 0 4px; }
+.hc-b { border-radius: 3px 3px 0 0; flex: 1; background: var(--g); opacity: 0.2; }
+.hc-b.active { opacity: 1; }
+.floating-chip {
+  position: absolute; background: var(--white);
+  border: 1.5px solid var(--border); border-radius: 10px;
+  padding: 8px 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+  font-size: 11px; font-weight: 600;
+  animation: fadeUp 1s 0.5s ease forwards; opacity: 0;
+}
+.fc1 { top: -16px; right: -16px; color: var(--g2); }
+.fc2 { bottom: -16px; left: -16px; color: var(--orange); }
+
+/* ── SECTION WRAPPER ── */
+.section-wrap {
+  max-width: 1100px; margin: 0 auto; padding: 80px 48px;
+}
+.section-label {
+  font-size: 11px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 2px; color: var(--g2); margin-bottom: 10px;
+}
+.section-heading {
+  font-family: 'Syne', sans-serif;
+  font-size: 36px; font-weight: 800; letter-spacing: -1px;
+  color: var(--ink); margin-bottom: 16px;
+}
+.section-sub {
+  font-size: 15px; color: var(--muted); max-width: 560px; line-height: 1.75;
+  margin-bottom: 40px;
+}
+hr.divider {
+  border: none; border-top: 1px solid var(--border);
+  max-width: 1100px; margin: 0 auto;
+}
+
+/* ── PROBLEM ── */
+.problem-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+}
+.prob-card {
+  background: var(--white); border: 1.5px solid var(--border);
+  border-radius: 14px; padding: 24px;
+}
+.prob-icon { font-size: 24px; margin-bottom: 10px; }
+.prob-title { font-weight: 700; font-size: 14px; color: var(--ink); margin-bottom: 6px; }
+.prob-text { font-size: 13px; color: var(--muted); line-height: 1.7; }
+
+/* ── FEATURES ── */
+.feat-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+}
+.feat-card {
+  background: var(--white); border: 1.5px solid var(--border);
+  border-radius: 14px; padding: 24px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.feat-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.07); }
+.feat-num {
+  font-size: 10px; font-weight: 800; text-transform: uppercase;
+  letter-spacing: 1.5px; color: var(--g); margin-bottom: 10px;
+}
+.feat-icon { font-size: 22px; margin-bottom: 8px; }
+.feat-title { font-weight: 700; font-size: 14px; color: var(--ink); margin-bottom: 6px; }
+.feat-desc { font-size: 12.5px; color: var(--muted); line-height: 1.65; }
+.feat-card.automation {
+  background: linear-gradient(135deg, #0D0D0D 0%, #1A2A1A 100%);
+  border-color: #2a2a2a;
+}
+.feat-card.automation .feat-num { color: var(--g); }
+.feat-card.automation .feat-title { color: var(--white); }
+.feat-card.automation .feat-desc { color: #888; }
+
+/* ── SCREENS ── */
+.screen-nav {
+  display: flex; gap: 8px; margin-bottom: 28px; flex-wrap: wrap;
+}
+.screen-tab {
+  padding: 8px 18px; border-radius: 20px; border: 1.5px solid var(--border);
+  background: var(--white); font-size: 12px; font-weight: 600;
+  color: var(--muted); cursor: pointer; transition: all 0.2s;
+}
+.screen-tab.active, .screen-tab:hover {
+  background: var(--ink); color: var(--white); border-color: var(--ink);
+}
+
+.screen-container { display: none; }
+.screen-container.active { display: block; animation: fadeUp 0.4s ease; }
+
+.screen-desc-text {
+  font-size: 14px; color: var(--muted); margin-bottom: 20px; max-width: 680px; line-height: 1.7;
+}
+
+/* browser mock */
+.browser {
+  border: 1.5px solid var(--border); border-radius: 14px;
+  overflow: hidden; box-shadow: 0 8px 40px rgba(0,0,0,0.08);
+}
+.browser-bar {
+  background: #F1F3F7; padding: 10px 14px;
+  display: flex; align-items: center; gap: 6px;
+  border-bottom: 1px solid var(--border);
+}
+.dot { width: 10px; height: 10px; border-radius: 50%; }
+.dot.r { background: #FF5F57; }
+.dot.y { background: #FFBD2E; }
+.dot.g2 { background: #28C840; }
+.url-bar {
+  margin-left: 10px; background: var(--white);
+  border: 1px solid var(--border); border-radius: 5px;
+  padding: 3px 12px; font-size: 11px; color: var(--muted); flex: 1; max-width: 320px;
+}
+.mock-app {
+  background: var(--bg); display: flex; min-height: 380px; font-size: 12px;
+}
+.sidebar {
+  width: 52px; background: #1A1A2E;
+  display: flex; flex-direction: column; align-items: center;
+  padding: 14px 0; gap: 18px;
+}
+.sb-logo {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800; font-size: 11px; color: var(--g);
+  writing-mode: vertical-rl; transform: rotate(180deg);
+  letter-spacing: 2px;
+}
+.sb-icon {
+  width: 32px; height: 32px; border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; color: #ffffff55; cursor: pointer;
+}
+.sb-icon.active { background: var(--g); color: #fff; }
+.main-content { flex: 1; display: flex; flex-direction: column; }
+.topbar {
+  background: var(--white); border-bottom: 1px solid var(--border);
+  padding: 10px 18px; display: flex; align-items: center; justify-content: space-between;
+}
+.tb-left { font-weight: 700; font-size: 13px; color: var(--ink); }
+.tb-right { display: flex; align-items: center; gap: 8px; }
+.chip {
+  padding: 3px 10px; border-radius: 20px;
+  font-size: 10px; font-weight: 600;
+}
+.chip.green { background: #EAFAF1; color: #1e8449; }
+.chip.orange { background: #FEF9EC; color: #C87F0A; }
+.chip.red { background: #FDEDEC; color: #C0392B; }
+.chip.blue { background: #EBF5FB; color: #1A6EA0; }
+.chip.gray { background: #F0F0F5; color: var(--muted); }
+.btn {
+  padding: 5px 12px; border-radius: 6px; border: none;
+  font-size: 11px; font-weight: 600; cursor: pointer;
+}
+.btn-g { background: var(--g); color: #fff; }
+.btn-out { background: var(--white); border: 1px solid var(--border); color: var(--ink2); }
+.data-area { padding: 14px 18px; flex: 1; }
+.filter-row { display: flex; gap: 8px; margin-bottom: 12px; align-items: center; }
+.search-box {
+  flex: 1; max-width: 220px; background: var(--white);
+  border: 1px solid var(--border); border-radius: 6px;
+  padding: 5px 10px; font-size: 11px; color: var(--muted);
+  display: flex; align-items: center; gap: 5px;
+}
+.mini-sel {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: 6px; padding: 5px 10px; font-size: 11px; color: var(--ink2);
+}
+table { width: 100%; border-collapse: collapse; }
+th {
+  padding: 7px 10px; text-align: left; font-size: 10px;
+  font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px;
+  color: var(--muted); border-bottom: 1.5px solid var(--border);
+}
+td { padding: 8px 10px; border-bottom: 1px solid #F0F0F8; font-size: 11.5px; color: var(--ink2); }
+tr:hover td { background: #FAFBFF; }
+.avatar {
+  width: 24px; height: 24px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 9px; font-weight: 700; margin-right: 6px;
+}
+.lead-name { display: flex; align-items: center; font-weight: 600; }
+.src { font-size: 9.5px; padding: 2px 7px; border-radius: 4px; font-weight: 600; }
+.src-fb { background: #E8F0FE; color: #1A73E8; }
+.src-ggl { background: #E8F5E9; color: #1E8449; }
+.src-tw { background: #E8F4FD; color: #1DA1F2; }
+.src-web { background: #F3F0FF; color: #7B5EA7; }
+.pg { display: flex; gap: 4px; margin-top: 12px; justify-content: flex-end; }
+.pg-btn {
+  width: 24px; height: 24px; border-radius: 5px;
+  border: 1px solid var(--border); background: var(--white);
+  font-size: 10px; color: var(--ink2);
+  display: flex; align-items: center; justify-content: center;
+}
+.pg-btn.active { background: var(--g); color: #fff; border-color: var(--g); }
+
+/* detail screen */
+.detail-layout { display: flex; }
+.detail-main { flex: 1; padding: 14px 18px; }
+.detail-side { width: 178px; border-left: 1px solid var(--border); padding: 14px; background: var(--white); }
+.lead-hero { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.lead-av-big {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--g), #17a349);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; font-weight: 800; color: #fff;
+}
+.info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+.info-label { font-size: 9.5px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); font-weight: 600; margin-bottom: 2px; }
+.info-val { font-size: 12px; color: var(--ink); font-weight: 500; }
+.tl-item { display: flex; gap: 8px; margin-bottom: 8px; }
+.tl-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--g); margin-top: 3px; flex-shrink: 0; }
+.tl-text { font-size: 11px; color: var(--ink2); line-height: 1.5; }
+.tl-time { font-size: 10px; color: var(--muted); }
+.side-label { font-size: 9.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin-bottom: 6px; }
+.status-sel {
+  width: 100%; background: #EAFAF1; border: none;
+  border-radius: 6px; padding: 5px 8px; font-size: 11px;
+  font-weight: 600; color: #1e8449; margin-bottom: 12px;
+}
+
+/* kanban */
+.kanban { display: flex; gap: 10px; padding: 14px 18px; min-height: 300px; }
+.k-col { flex: 1; min-width: 120px; }
+.kcol-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.kcol-title { font-size: 10.5px; font-weight: 700; }
+.kcol-count { background: var(--border); border-radius: 20px; padding: 1px 7px; font-size: 9px; font-weight: 700; color: var(--muted); }
+.k-card {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: 8px; padding: 10px; margin-bottom: 8px;
+  border-left: 3px solid transparent;
+}
+.k-card.new { border-left-color: #3498DB; }
+.k-card.cont { border-left-color: #F39C12; }
+.k-card.qual { border-left-color: var(--g); }
+.k-card.notint { border-left-color: #E74C3C; }
+.k-card.closed { border-left-color: #9B59B6; }
+.kcard-name { font-size: 11px; font-weight: 700; color: var(--ink); margin-bottom: 2px; }
+.kcard-detail { font-size: 10px; color: var(--muted); margin-bottom: 4px; }
+.kcard-footer { display: flex; align-items: center; justify-content: space-between; }
+.kcard-date { font-size: 9px; color: var(--muted); }
+
+/* dashboard */
+.dash-body { padding: 14px 18px; }
+.kpi-row { display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; margin-bottom: 14px; }
+.kpi-card { background: var(--white); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+.kpi-lbl { font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); font-weight: 600; margin-bottom: 5px; }
+.kpi-val { font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 800; color: var(--ink); }
+.kpi-chg { font-size: 10px; margin-top: 2px; }
+.kpi-chg.up { color: var(--g2); }
+.kpi-chg.dn { color: var(--red); }
+.charts-row { display: grid; grid-template-columns: 1.5fr 1fr; gap: 12px; }
+.chart-card { background: var(--white); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+.chart-title { font-size: 11px; font-weight: 700; color: var(--ink); margin-bottom: 10px; }
+.bar-chart { display: flex; align-items: flex-end; gap: 8px; height: 80px; }
+.bar-g { display: flex; flex-direction: column; align-items: center; flex: 1; }
+.bar { width: 100%; border-radius: 4px 4px 0 0; background: var(--g); }
+.bar-lbl { font-size: 9px; color: var(--muted); margin-top: 3px; }
+.donut-wrap { display: flex; align-items: center; gap: 14px; }
+.legend-item { display: flex; align-items: center; gap: 6px; margin-bottom: 5px; }
+.legend-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.legend-text { font-size: 10px; color: var(--ink2); flex: 1; }
+.legend-pct { font-size: 10px; font-weight: 700; color: var(--ink); }
+
+/* ── USER FLOW ── */
+.flow-section { background: var(--white); border-radius: 16px; border: 1.5px solid var(--border); padding: 32px; }
+.flow-group { margin-bottom: 28px; }
+.flow-group:last-child { margin-bottom: 0; }
+.flow-group-title { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: var(--muted); margin-bottom: 16px; }
+.flow-row { display: flex; align-items: center; gap: 0; flex-wrap: wrap; }
+.flow-node {
+  background: var(--bg); border: 1.5px solid var(--border);
+  border-radius: 10px; padding: 12px 16px; text-align: center; min-width: 110px;
+}
+.flow-node.hl { border-color: var(--g); background: #EAFAF1; }
+.fn-icon { font-size: 18px; margin-bottom: 3px; }
+.fn-label { font-size: 11px; font-weight: 700; color: var(--ink); }
+.fn-sub { font-size: 9.5px; color: var(--muted); margin-top: 1px; }
+.flow-arrow { color: var(--muted); font-size: 18px; padding: 0 8px; }
+
+/* ── ABOUT ── */
+.about-card {
+  background: #1A1A2E; border-radius: 20px; padding: 48px;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center;
+}
+.about-name {
+  font-family: 'Syne', sans-serif; font-size: 32px; font-weight: 800;
+  color: var(--white); margin-bottom: 8px;
+}
+.about-role { font-size: 14px; color: var(--g); font-weight: 600; margin-bottom: 16px; }
+.about-bio { font-size: 14px; color: #888; line-height: 1.75; margin-bottom: 24px; }
+.about-tags { display: flex; gap: 8px; flex-wrap: wrap; }
+.about-tag {
+  background: #2A2A3E; border: 1px solid #3A3A4E;
+  border-radius: 20px; padding: 5px 14px;
+  font-size: 11px; font-weight: 600; color: #aaa;
+}
+.about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.stat-card { background: #0D0D1A; border-radius: 12px; padding: 20px; }
+.stat-val { font-family: 'Syne', sans-serif; font-size: 28px; font-weight: 800; color: var(--g); }
+.stat-lbl { font-size: 12px; color: #666; margin-top: 4px; }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--ink); color: #444;
+  padding: 32px 48px; text-align: center; font-size: 12px;
+}
+footer span { color: var(--g); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  nav { padding: 0 20px; }
+  .nav-links { display: none; }
+  .hero { grid-template-columns: 1fr; padding: 100px 20px 40px; gap: 32px; }
+  h1.hero-title { font-size: 38px; }
+  .section-wrap { padding: 48px 20px; }
+  .feat-grid { grid-template-columns: 1fr 1fr; }
+  .problem-grid { grid-template-columns: 1fr; }
+  .about-card { grid-template-columns: 1fr; padding: 28px; }
+  .kpi-row { grid-template-columns: 1fr 1fr; }
+  .charts-row { grid-template-columns: 1fr; }
+  .kanban { overflow-x: auto; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">Lead<span>Pilot</span></div>
+  <div class="nav-links">
+    <a href="#problem">Problem</a>
+    <a href="#features">Features</a>
+    <a href="#screens">Screens</a>
+    <a href="#flow">User Flow</a>
+    <a href="#about">About</a>
+  </div>
+  <a href="#about" class="nav-cta">View Profile →</a>
+</nav>
+
+<!-- HERO -->
+<section>
+  <div class="hero">
+    <div class="fade-up">
+      <div class="hero-tag">Product Case Study · DeltaX Assignment</div>
+      <h1 class="hero-title">Lead<em>Pilot</em></h1>
+      <p class="hero-sub">A smart, real-time lead management application designed for HSR Motors — replacing spreadsheets with a collaborative, automation-first workspace for sales teams.</p>
+      <div class="hero-meta">
+        <div class="meta-item">
+          <div class="meta-label">Designer</div>
+          <div class="meta-val">Pentamani Larance Kumar</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Role</div>
+          <div class="meta-val">Product Analyst</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Date</div>
+          <div class="meta-val">28 April 2026</div>
+        </div>
+      </div>
+      <a href="#screens" class="nav-cta" style="display:inline-block;">View Screens ↓</a>
+    </div>
+    <div class="hero-right fade-up-2">
+      <div class="floating-chip fc1">✅ 148 Leads Tracked</div>
+      <div class="hero-card">
+        <div class="hc-bar">
+          <div class="hc-dot" style="background:#FF5F57"></div>
+          <div class="hc-dot" style="background:#FFBD2E"></div>
+          <div class="hc-dot" style="background:#28C840"></div>
+          <span style="font-size:11px;color:#ffffff44;margin-left:10px;">app.leadpilot.io/dashboard</span>
+        </div>
+        <div class="hc-inner">
+          <div class="hc-kpis">
+            <div class="hc-kpi"><div class="hc-kpi-val">148</div><div class="hc-kpi-lbl">Total Leads</div></div>
+            <div class="hc-kpi"><div class="hc-kpi-val" style="color:var(--g)">29</div><div class="hc-kpi-lbl">Qualified</div></div>
+            <div class="hc-kpi"><div class="hc-kpi-val">10.8%</div><div class="hc-kpi-lbl">Conv. Rate</div></div>
+          </div>
+          <div class="hc-bar-chart">
+            <div class="hc-b" style="height:40px;"></div>
+            <div class="hc-b" style="height:58px;"></div>
+            <div class="hc-b active" style="height:48px;"></div>
+            <div class="hc-b active" style="height:68px;"></div>
+            <div class="hc-b" style="height:35px;"></div>
+            <div class="hc-b active" style="height:80px;"></div>
+            <div class="hc-b" style="height:52px;"></div>
+          </div>
+          <div style="display:flex;gap:6px;margin-top:10px;">
+            <span class="chip green">Qualified 29</span>
+            <span class="chip orange">Contacted 51</span>
+            <span class="chip blue">New 34</span>
+          </div>
+        </div>
+      </div>
+      <div class="floating-chip fc2">⚠ 2 Overdue Follow-ups</div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- PROBLEM -->
+<section id="problem">
+  <div class="section-wrap">
+    <div class="section-label fade-up">The Problem</div>
+    <h2 class="section-heading fade-up-2">Spreadsheets weren't built<br>for sales teams.</h2>
+    <p class="section-sub fade-up-3">HSR Motors was tracking hundreds of leads manually — across multiple ad platforms — in a shared spreadsheet. The cracks were showing.</p>
+    <div class="problem-grid">
+      <div class="prob-card">
+        <div class="prob-icon">🔄</div>
+        <div class="prob-title">No Real-Time Collaboration</div>
+        <div class="prob-text">Two reps updating the same spreadsheet row simultaneously caused overwrites, confusion, and missed leads.</div>
+      </div>
+      <div class="prob-card">
+        <div class="prob-icon">📭</div>
+        <div class="prob-title">Leads Slipping Through</div>
+        <div class="prob-text">Without automated reminders, contacted leads would sit untouched for days — killing conversion potential.</div>
+      </div>
+      <div class="prob-card">
+        <div class="prob-icon">🔀</div>
+        <div class="prob-title">Fragmented Sources</div>
+        <div class="prob-text">Leads from Facebook, Google, Twitter, website, and offline events lived in separate places with no unified view.</div>
+      </div>
+      <div class="prob-card">
+        <div class="prob-icon">📊</div>
+        <div class="prob-title">Zero Manager Visibility</div>
+        <div class="prob-text">The Business Manager had no live dashboard — just a static spreadsheet that was always slightly out of date.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="section-wrap">
+    <div class="section-label">Solution</div>
+    <h2 class="section-heading">8 features. One platform.</h2>
+    <p class="section-sub">LeadPilot is designed around two user types — the Sales Rep who needs speed, and the Business Manager who needs clarity.</p>
+    <div class="feat-grid">
+      <div class="feat-card">
+        <div class="feat-num">Feature 01</div>
+        <div class="feat-icon">📋</div>
+        <div class="feat-title">Unified Lead Inbox</div>
+        <div class="feat-desc">All leads from every platform in one searchable, sortable table. No more tab-switching.</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-num">Feature 02</div>
+        <div class="feat-icon">⚡</div>
+        <div class="feat-title">One-Click Status Updates</div>
+        <div class="feat-desc">Change lead status instantly from listing or detail view. Changes sync across the team in real time.</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-num">Feature 03</div>
+        <div class="feat-icon">👤</div>
+        <div class="feat-title">Lead Detail & Call Notes</div>
+        <div class="feat-desc">Full profile with contact info, interest, budget, and a chronological activity timeline.</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-num">Feature 04</div>
+        <div class="feat-icon">🗂</div>
+        <div class="feat-title">Kanban Pipeline Board</div>
+        <div class="feat-desc">Drag-and-drop board organised by status. Visual funnel overview without filtering a table.</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-num">Feature 05</div>
+        <div class="feat-icon">📊</div>
+        <div class="feat-title">Manager Dashboard</div>
+        <div class="feat-desc">KPI cards, weekly bar chart, and source-mix donut — all live, no manual refresh.</div>
+      </div>
+      <div class="feat-card automation">
+        <div class="feat-num">Feature 06 · Automation</div>
+        <div class="feat-icon">🔔</div>
+        <div class="feat-title">Smart Follow-Up Reminders</div>
+        <div class="feat-desc">If a lead stays "Contacted" for 48h with no update, LeadPilot auto-flags it and nudges the rep.</div>
+      </div>
+      <div class="feat-card automation">
+        <div class="feat-num">Feature 07 · Automation</div>
+        <div class="feat-icon">🤖</div>
+        <div class="feat-title">Auto Lead Routing</div>
+        <div class="feat-desc">New leads are auto-assigned to the rep with the lowest active-lead count. Balanced workload, zero effort.</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-num">Feature 08</div>
+        <div class="feat-icon">🏷</div>
+        <div class="feat-title">Source Attribution Tagging</div>
+        <div class="feat-desc">Every lead tagged with its channel. Compare conversion rates per source to double down on what works.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- SCREENS -->
+<section id="screens">
+  <div class="section-wrap">
+    <div class="section-label">Wireframes & Mockups</div>
+    <h2 class="section-heading">4 screens. Designed end-to-end.</h2>
+    <p class="section-sub">Click each tab to explore the screens built for LeadPilot.</p>
+
+    <div class="screen-nav">
+      <div class="screen-tab active" onclick="showScreen('s1',this)">Screen 1 — Lead Listing</div>
+      <div class="screen-tab" onclick="showScreen('s2',this)">Screen 2 — Lead Details</div>
+      <div class="screen-tab" onclick="showScreen('s3',this)">Screen 3 — Pipeline Board</div>
+      <div class="screen-tab" onclick="showScreen('s4',this)">Screen 4 — Dashboard</div>
+    </div>
+
+    <!-- SCREEN 1 -->
+    <div class="screen-container active" id="s1">
+      <p class="screen-desc-text">The home screen for the sales team. All incoming leads from every source in one table — sortable by date, status, or source — with quick-action filter chips at the top.</p>
+      <div class="browser">
+        <div class="browser-bar">
+          <div class="dot r"></div><div class="dot y"></div><div class="dot g2"></div>
+          <div class="url-bar">app.leadpilot.io/leads</div>
+          <div style="margin-left:auto;display:flex;gap:6px;">
+            <div class="btn btn-out" style="font-size:10px;">🔔 3</div>
+            <div class="btn btn-g">+ New Lead</div>
+          </div>
+        </div>
+        <div class="mock-app">
+          <div class="sidebar">
+            <div class="sb-logo">LP</div>
+            <div class="sb-icon active">☰</div>
+            <div class="sb-icon">👤</div>
+            <div class="sb-icon">📊</div>
+            <div class="sb-icon">⚙️</div>
+          </div>
+          <div class="main-content">
+            <div class="topbar">
+              <div class="tb-left">All Leads <span style="color:var(--muted);font-weight:400;font-size:11px;">(148)</span></div>
+              <div class="tb-right">
+                <span class="chip blue">New 34</span>
+                <span class="chip orange">Contacted 51</span>
+                <span class="chip green">Qualified 29</span>
+                <span class="chip red">Not Int. 18</span>
+                <span class="chip gray">Closed 16</span>
+              </div>
+            </div>
+            <div class="data-area">
+              <div class="filter-row">
+                <div class="search-box">🔍 Search leads…</div>
+                <select class="mini-sel"><option>All Sources</option></select>
+                <select class="mini-sel"><option>All Status</option></select>
+                <select class="mini-sel"><option>This Month</option></select>
+                <div style="margin-left:auto;"><div class="btn btn-out" style="font-size:10px;">⬇ Export</div></div>
+              </div>
+              <table>
+                <thead><tr>
+                  <th>Lead Name</th><th>Phone</th><th>Source</th><th>Interest</th><th>Status</th><th>Assigned</th><th>Date</th><th></th>
+                </tr></thead>
+                <tbody>
+                  <tr><td><div class="lead-name"><span class="avatar" style="background:#EAFAF1;color:#1e8449;">RK</span>Rahul Kumar</div></td><td>+91 98765 43210</td><td><span class="src src-fb">Facebook</span></td><td>Hatchback</td><td><span class="chip green" style="font-size:9.5px;">Qualified</span></td><td>Anjali S.</td><td>Apr 25</td><td style="color:var(--muted);">⋯</td></tr>
+                  <tr><td><div class="lead-name"><span class="avatar" style="background:#EBF5FB;color:#1A6EA0;">PM</span>Priya Mehta</div></td><td>+91 91234 56789</td><td><span class="src src-ggl">Google</span></td><td>SUV</td><td><span class="chip orange" style="font-size:9.5px;">Contacted</span></td><td>Rohan D.</td><td>Apr 24</td><td style="color:var(--muted);">⋯</td></tr>
+                  <tr><td><div class="lead-name"><span class="avatar" style="background:#F3F0FF;color:#7B5EA7;">SK</span>Suresh Kamath</div></td><td>+91 87654 32109</td><td><span class="src src-web">Website</span></td><td>Sedan</td><td><span class="chip blue" style="font-size:9.5px;">New</span></td><td>Unassigned</td><td>Apr 26</td><td style="color:var(--muted);">⋯</td></tr>
+                  <tr><td><div class="lead-name"><span class="avatar" style="background:#FEF9EC;color:#C87F0A;">DV</span>Deepa Varma</div></td><td>+91 76543 21098</td><td><span class="src src-tw">Twitter</span></td><td>Luxury</td><td><span class="chip red" style="font-size:9.5px;">Not Int.</span></td><td>Anjali S.</td><td>Apr 22</td><td style="color:var(--muted);">⋯</td></tr>
+                  <tr><td><div class="lead-name"><span class="avatar" style="background:#EAFAF1;color:#1E8449;">AR</span>Arjun Rao</div></td><td>+91 65432 10987</td><td><span class="src src-fb">Facebook</span></td><td>SUV</td><td><span class="chip orange" style="font-size:9.5px;">Contacted</span></td><td>Rohan D.</td><td>Apr 23</td><td style="color:var(--muted);">⋯</td></tr>
+                </tbody>
+              </table>
+              <div class="pg">
+                <div class="pg-btn">‹</div>
+                <div class="pg-btn active">1</div>
+                <div class="pg-btn">2</div>
+                <div class="pg-btn">3</div>
+                <div class="pg-btn">›</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCREEN 2 -->
+    <div class="screen-container" id="s2">
+      <p class="screen-desc-text">Clicking any lead opens the full profile — contact info, interest snapshot, activity timeline, and a side panel to update status, assign the lead, or add a call note.</p>
+      <div class="browser">
+        <div class="browser-bar">
+          <div class="dot r"></div><div class="dot y"></div><div class="dot g2"></div>
+          <div class="url-bar">app.leadpilot.io/leads/1024</div>
+          <div style="margin-left:auto;"><div class="btn btn-out" style="font-size:10px;">← Back to Leads</div></div>
+        </div>
+        <div class="mock-app">
+          <div class="sidebar">
+            <div class="sb-logo">LP</div>
+            <div class="sb-icon active">☰</div>
+            <div class="sb-icon">👤</div>
+            <div class="sb-icon">📊</div>
+            <div class="sb-icon">⚙️</div>
+          </div>
+          <div class="main-content">
+            <div class="topbar">
+              <div class="tb-left">Lead Details — Rahul Kumar</div>
+              <div class="tb-right">
+                <span class="chip green">Qualified</span>
+                <div class="btn btn-g">📞 Log Call</div>
+              </div>
+            </div>
+            <div class="detail-layout">
+              <div class="detail-main">
+                <div class="lead-hero">
+                  <div class="lead-av-big">RK</div>
+                  <div>
+                    <div style="font-weight:700;font-size:13px;">Rahul Kumar</div>
+                    <div style="font-size:10px;color:var(--muted);">Lead #1024 · <span class="src src-fb" style="font-size:9px;">Facebook</span> · Apr 25, 2026</div>
+                  </div>
+                </div>
+                <div class="info-grid">
+                  <div><div class="info-label">Phone</div><div class="info-val">+91 98765 43210</div></div>
+                  <div><div class="info-label">Email</div><div class="info-val">rahul.k@email.com</div></div>
+                  <div><div class="info-label">Car Interest</div><div class="info-val">Hatchback</div></div>
+                  <div><div class="info-label">Budget</div><div class="info-val">₹6–8 Lakhs</div></div>
+                  <div><div class="info-label">Location</div><div class="info-val">HSR Layout, Bengaluru</div></div>
+                  <div><div class="info-label">Timeline</div><div class="info-val">Within 1 month</div></div>
+                </div>
+                <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:8px;">Activity Timeline</div>
+                <div class="tl-item"><div class="tl-dot"></div><div><div class="tl-text"><strong>Qualified</strong> by Anjali S. — "Strong intent, comparing 2 models"</div><div class="tl-time">Apr 26 · 11:30 AM</div></div></div>
+                <div class="tl-item"><div class="tl-dot" style="background:var(--orange);"></div><div><div class="tl-text"><strong>Called</strong> — Budget confirmed, interested in test drive</div><div class="tl-time">Apr 25 · 3:15 PM</div></div></div>
+                <div class="tl-item"><div class="tl-dot" style="background:#3498DB;"></div><div><div class="tl-text"><strong>Lead created</strong> via Facebook Ad — "April Offer"</div><div class="tl-time">Apr 25 · 10:02 AM</div></div></div>
+              </div>
+              <div class="detail-side">
+                <div class="side-label">Status</div>
+                <select class="status-sel"><option>✅ Qualified</option></select>
+                <div class="side-label">Assigned To</div>
+                <div style="background:var(--bg);border-radius:6px;padding:7px 8px;display:flex;align-items:center;gap:6px;margin-bottom:12px;">
+                  <div style="width:20px;height:20px;border-radius:50%;background:#D5D8DC;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:700;">AS</div>
+                  <div style="font-size:11px;font-weight:500;">Anjali S.</div>
+                </div>
+                <div class="side-label">Add Note</div>
+                <textarea style="width:100%;border:1px solid var(--border);border-radius:6px;padding:6px 8px;font-size:10.5px;color:var(--muted);resize:none;height:52px;font-family:inherit;" placeholder="Type a call note…"></textarea>
+                <div class="btn btn-g" style="margin-top:6px;font-size:10px;width:100%;text-align:center;padding:6px;">Save Note</div>
+                <div style="font-size:10px;color:var(--orange);background:#FEF9EC;padding:6px 8px;border-radius:6px;line-height:1.5;margin-top:10px;">
+                  ⚠ <strong>Auto Reminder:</strong> Follow-up due in 6 hours.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCREEN 3 -->
+    <div class="screen-container" id="s3">
+      <p class="screen-desc-text">A Kanban-style pipeline board. Every lead is a card. Drag it across columns to update status. Overdue leads are automatically highlighted in orange so nothing gets missed.</p>
+      <div class="browser">
+        <div class="browser-bar">
+          <div class="dot r"></div><div class="dot y"></div><div class="dot g2"></div>
+          <div class="url-bar">app.leadpilot.io/pipeline</div>
+          <div style="margin-left:auto;display:flex;gap:6px;">
+            <div class="btn btn-out" style="font-size:10px;">Filter by Rep ▾</div>
+            <div class="btn btn-g">+ New Lead</div>
+          </div>
+        </div>
+        <div class="mock-app">
+          <div class="sidebar">
+            <div class="sb-logo">LP</div>
+            <div class="sb-icon">☰</div>
+            <div class="sb-icon">👤</div>
+            <div class="sb-icon active">📊</div>
+            <div class="sb-icon">⚙️</div>
+          </div>
+          <div class="main-content">
+            <div class="topbar">
+              <div class="tb-left">Pipeline Board</div>
+              <div class="tb-right"><div class="btn btn-out" style="font-size:10px;">⇄ List View</div></div>
+            </div>
+            <div class="kanban">
+              <div class="k-col">
+                <div class="kcol-head"><div class="kcol-title" style="color:#3498DB;">🆕 New</div><div class="kcol-count">34</div></div>
+                <div class="k-card new"><div class="kcard-name">Suresh Kamath</div><div class="kcard-detail">Sedan · Website</div><div class="kcard-footer"><span class="src src-web" style="font-size:9px;">Web</span><span class="kcard-date">Apr 26</span></div></div>
+                <div class="k-card new"><div class="kcard-name">Neha Joshi</div><div class="kcard-detail">SUV · Google</div><div class="kcard-footer"><span class="src src-ggl" style="font-size:9px;">Google</span><span class="kcard-date">Apr 25</span></div></div>
+              </div>
+              <div class="k-col">
+                <div class="kcol-head"><div class="kcol-title" style="color:#F39C12;">📞 Contacted</div><div class="kcol-count">51</div></div>
+                <div class="k-card cont"><div class="kcard-name">Priya Mehta</div><div class="kcard-detail">SUV · Google</div><div class="kcard-footer"><span class="src src-ggl" style="font-size:9px;">Google</span><span class="kcard-date">Apr 24</span></div></div>
+                <div class="k-card cont" style="border:1.5px dashed #F39C12;border-left:3px solid #F39C12;"><div class="kcard-name">Arjun Rao</div><div class="kcard-detail">SUV · Facebook</div><div style="font-size:9px;color:#F39C12;margin:2px 0;">⚠ Overdue 2 days</div><div class="kcard-footer"><span class="src src-fb" style="font-size:9px;">FB</span><span class="kcard-date">Apr 23</span></div></div>
+              </div>
+              <div class="k-col">
+                <div class="kcol-head"><div class="kcol-title" style="color:var(--g2);">✅ Qualified</div><div class="kcol-count">29</div></div>
+                <div class="k-card qual"><div class="kcard-name">Rahul Kumar</div><div class="kcard-detail">Hatchback · FB</div><div class="kcard-footer"><span class="src src-fb" style="font-size:9px;">FB</span><span class="kcard-date">Apr 25</span></div></div>
+                <div class="k-card qual"><div class="kcard-name">Meena Pillai</div><div class="kcard-detail">Luxury · Google</div><div class="kcard-footer"><span class="src src-ggl" style="font-size:9px;">Google</span><span class="kcard-date">Apr 20</span></div></div>
+              </div>
+              <div class="k-col">
+                <div class="kcol-head"><div class="kcol-title" style="color:#E74C3C;">❌ Not Int.</div><div class="kcol-count">18</div></div>
+                <div class="k-card notint"><div class="kcard-name">Deepa Varma</div><div class="kcard-detail">Luxury · Twitter</div><div class="kcard-footer"><span class="src src-tw" style="font-size:9px;">Twitter</span><span class="kcard-date">Apr 22</span></div></div>
+              </div>
+              <div class="k-col">
+                <div class="kcol-head"><div class="kcol-title" style="color:#9B59B6;">🏁 Closed</div><div class="kcol-count">16</div></div>
+                <div class="k-card closed"><div class="kcard-name">Sanjay Bhat</div><div class="kcard-detail">SUV · Facebook</div><div class="kcard-footer"><span class="src src-fb" style="font-size:9px;">FB</span><span class="kcard-date">Apr 18</span></div></div>
+                <div class="k-card closed"><div class="kcard-name">Ritu Sharma</div><div class="kcard-detail">Hatchback · Web</div><div class="kcard-footer"><span class="src src-web" style="font-size:9px;">Web</span><span class="kcard-date">Apr 15</span></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCREEN 4 -->
+    <div class="screen-container" id="s4">
+      <p class="screen-desc-text">A high-level view for the Business Manager. KPI cards, lead volume trends, and source breakdown are surfaced upfront — no digging, no manual calculations.</p>
+      <div class="browser">
+        <div class="browser-bar">
+          <div class="dot r"></div><div class="dot y"></div><div class="dot g2"></div>
+          <div class="url-bar">app.leadpilot.io/dashboard</div>
+          <div style="margin-left:auto;display:flex;gap:6px;">
+            <div class="btn btn-out" style="font-size:10px;">April 2026 ▾</div>
+            <div class="btn btn-g">⬇ Export Report</div>
+          </div>
+        </div>
+        <div class="mock-app">
+          <div class="sidebar">
+            <div class="sb-logo">LP</div>
+            <div class="sb-icon">☰</div>
+            <div class="sb-icon">👤</div>
+            <div class="sb-icon active">📊</div>
+            <div class="sb-icon">⚙️</div>
+          </div>
+          <div class="main-content">
+            <div class="topbar">
+              <div class="tb-left">Manager Dashboard</div>
+              <div class="tb-right"><span style="font-size:11px;color:var(--muted);">Last updated: Just now</span></div>
+            </div>
+            <div class="dash-body">
+              <div class="kpi-row">
+                <div class="kpi-card"><div class="kpi-lbl">Total Leads</div><div class="kpi-val">148</div><div class="kpi-chg up">↑ 12% vs last month</div></div>
+                <div class="kpi-card"><div class="kpi-lbl">Qualified</div><div class="kpi-val">29</div><div class="kpi-chg up">↑ 8% vs last month</div></div>
+                <div class="kpi-card"><div class="kpi-lbl">Closed / Won</div><div class="kpi-val">16</div><div class="kpi-chg up">↑ 3 this month</div></div>
+                <div class="kpi-card"><div class="kpi-lbl">Conversion Rate</div><div class="kpi-val">10.8%</div><div class="kpi-chg dn">↓ 0.5% vs last month</div></div>
+              </div>
+              <div class="charts-row">
+                <div class="chart-card">
+                  <div class="chart-title">Leads by Week (April 2026)</div>
+                  <div class="bar-chart">
+                    <div class="bar-g"><div class="bar" style="height:44px;"></div><div class="bar-lbl">Apr 1</div></div>
+                    <div class="bar-g"><div class="bar" style="height:62px;"></div><div class="bar-lbl">Apr 8</div></div>
+                    <div class="bar-g"><div class="bar" style="height:50px;"></div><div class="bar-lbl">Apr 15</div></div>
+                    <div class="bar-g"><div class="bar" style="height:78px;"></div><div class="bar-lbl">Apr 22</div></div>
+                  </div>
+                </div>
+                <div class="chart-card">
+                  <div class="chart-title">Leads by Source</div>
+                  <div class="donut-wrap">
+                    <svg width="72" height="72" viewBox="0 0 72 72">
+                      <circle cx="36" cy="36" r="24" fill="none" stroke="#3498DB" stroke-width="12" stroke-dasharray="60 91" stroke-dashoffset="0"/>
+                      <circle cx="36" cy="36" r="24" fill="none" stroke="#1DB954" stroke-width="12" stroke-dasharray="38 113" stroke-dashoffset="-60"/>
+                      <circle cx="36" cy="36" r="24" fill="none" stroke="#F39C12" stroke-width="12" stroke-dasharray="28 123" stroke-dashoffset="-98"/>
+                      <circle cx="36" cy="36" r="24" fill="none" stroke="#9B59B6" stroke-width="12" stroke-dasharray="25 126" stroke-dashoffset="-126"/>
+                    </svg>
+                    <div>
+                      <div class="legend-item"><div class="legend-dot" style="background:#3498DB;"></div><div class="legend-text">Facebook</div><div class="legend-pct">40%</div></div>
+                      <div class="legend-item"><div class="legend-dot" style="background:#1DB954;"></div><div class="legend-text">Google</div><div class="legend-pct">25%</div></div>
+                      <div class="legend-item"><div class="legend-dot" style="background:#F39C12;"></div><div class="legend-text">Website</div><div class="legend-pct">19%</div></div>
+                      <div class="legend-item"><div class="legend-dot" style="background:#9B59B6;"></div><div class="legend-text">Other</div><div class="legend-pct">16%</div></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- USER FLOW -->
+<section id="flow">
+  <div class="section-wrap">
+    <div class="section-label">User Flow</div>
+    <h2 class="section-heading">Two users. Two journeys.</h2>
+    <p class="section-sub">LeadPilot is built around two distinct roles — each with a clear, frictionless path through the application.</p>
+    <div class="flow-section">
+      <div class="flow-group">
+        <div class="flow-group-title">Sales Rep Journey</div>
+        <div class="flow-row">
+          <div class="flow-node"><div class="fn-icon">🏠</div><div class="fn-label">Lead Listing</div><div class="fn-sub">View all leads</div></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-node hl"><div class="fn-icon">🔍</div><div class="fn-label">Filter & Search</div><div class="fn-sub">By source, status</div></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-node"><div class="fn-icon">👤</div><div class="fn-label">Lead Details</div><div class="fn-sub">View profile</div></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-node hl"><div class="fn-icon">📞</div><div class="fn-label">Log Call</div><div class="fn-sub">Add notes</div></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-node"><div class="fn-icon">✅</div><div class="fn-label">Update Status</div><div class="fn-sub">Qualify / Close</div></div>
+        </div>
+      </div>
+      <div class="flow-group">
+        <div class="flow-group-title">Business Manager Journey</div>
+        <div class="flow-row">
+          <div class="flow-node"><div class="fn-icon">📊</div><div class="fn-label">Dashboard</div><div class="fn-sub">KPIs at a glance</div></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-node hl"><div class="fn-icon">📈</div><div class="fn-label">Analyse Trends</div><div class="fn-sub">Charts & source mix</div></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-node"><div class="fn-icon">🗂</div><div class="fn-label">Pipeline Board</div><div class="fn-sub">Funnel overview</div></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-node hl"><div class="fn-icon">⬇</div><div class="fn-label">Export Report</div><div class="fn-sub">Download CSV</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-wrap">
+    <div class="section-label">The Designer</div>
+    <h2 class="section-heading">About Me</h2>
+    <div class="about-card">
+      <div>
+        <div class="about-name">Pentamani Larance Kumar</div>
+        <div class="about-role">Product Analyst Candidate · DeltaX</div>
+        <p class="about-bio">I'm a product thinker who loves solving real business problems through clean, user-centered design. This case study — LeadPilot — was built as part of the DeltaX Product Analyst assignment, designed to replace a fragmented spreadsheet workflow with a collaborative, automation-first lead management platform.</p>
+        <div class="about-tags">
+          <span class="about-tag">Product Thinking</span>
+          <span class="about-tag">UX Design</span>
+          <span class="about-tag">Wireframing</span>
+          <span class="about-tag">SaaS</span>
+          <span class="about-tag">Ad Tech</span>
+        </div>
+      </div>
+      <div class="about-stats">
+        <div class="stat-card"><div class="stat-val">4</div><div class="stat-lbl">Screens Designed</div></div>
+        <div class="stat-card"><div class="stat-val">8</div><div class="stat-lbl">Features Built</div></div>
+        <div class="stat-card"><div class="stat-val">2</div><div class="stat-lbl">Automation Features</div></div>
+        <div class="stat-card"><div class="stat-val">2</div><div class="stat-lbl">User Roles Covered</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>LeadPilot · DeltaX Product Analyst Assignment · <span>Pentamani Larance Kumar</span> · 41110953 · 28 April 2026</p>
+</footer>
+
+<script>
+function showScreen(id, el) {
+  document.querySelectorAll('.screen-container').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.screen-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  el.classList.add('active');
+}
+</script>
+
+</body>
+</html>
